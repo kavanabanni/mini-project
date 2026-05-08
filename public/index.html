@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodabidri TMC - Civic Complaint Portal</title>
+    <meta name="description" content="Submit and track civic complaints for Moodabidri Town Municipal Council, Dakshina Kannada.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(15,23,42,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .nav-logo-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .nav-logo-sub {
+            font-size: 0.7rem;
+            color: #64748b;
+            display: block;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: #f1f5f9; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+        }
+
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .btn-outline:hover { border-color: #3b82f6; color: #3b82f6; }
+
+        /* Hero */
+        .hero {
+            padding: 140px 2rem 80px;
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(59,130,246,0.15);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: #60a5fa;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: #f8fafc;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #3b82f6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            line-height: 1.7;
+            max-width: 620px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-lg {
+            padding: 0.85rem 2rem;
+            font-size: 1rem;
+        }
+
+        /* Dept Cards */
+        .section {
+            padding: 80px 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 3rem;
+        }
+
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .dept-card {
+            background: rgba(30,41,59,0.7);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: 1.6rem 1.4rem;
+            transition: all 0.25s;
+        }
+
+        .dept-card:hover {
+            border-color: rgba(99,102,241,0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px -8px rgba(99,102,241,0.2);
+        }
+
+        .dept-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .dept-card h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 0.4rem;
+        }
+
+        .dept-card p {
+            font-size: 0.8rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Contact info */
+        .contact-box {
+            background: rgba(30,41,59,0.5);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-item label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #475569;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-item a, .contact-item p {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover { color: #60a5fa; }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(30,41,59,0.4);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .step h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 0.4rem;
+        }
+
+        .step p {
+            font-size: 0.8rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 0.75rem;
+        }
+
+        .cta p {
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: #0a0f1e;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 0 1rem; }
+            .hero { padding: 120px 1rem 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-logo" href="/">
+        <div class="nav-logo-icon">M</div>
+        <div>
+            <span class="nav-logo-text">Moodabidri TMC</span>
+            <span class="nav-logo-sub">Civic Complaint Portal</span>
+        </div>
+    </a>
+    <div class="nav-links">
+        <a href="/track">Track Complaint</a>
+        <a href="/login" class="btn btn-outline">Login</a>
+        <a href="/register" class="btn btn-primary">Register</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-badge">Moodabidri Town Municipal Council</div>
+    <h1>Report <span>Civic Issues</span> to the Right Department</h1>
+    <p>Submit complaints about potholes, garbage, streetlights, drainage, and water supply. Your complaint is automatically routed to the correct TMC department for prompt resolution.</p>
+    <div class="hero-actions">
+        <a href="/register" class="btn btn-primary btn-lg">Submit a Complaint</a>
+        <a href="/track" class="btn btn-outline btn-lg">Track Complaint</a>
+    </div>
+</section>
+
+<!-- Departments -->
+<section class="section">
+    <h2 class="section-title">Departments Handling Your Complaints</h2>
+    <p class="section-sub">Each complaint category is automatically routed to the responsible department within the Moodabidri TMC.</p>
+    <div class="dept-grid">
+        <div class="dept-card">
+            <div class="dept-icon" style="background:rgba(59,130,246,0.15);color:#60a5fa;">&#9873;</div>
+            <h3>Engineering Dept</h3>
+            <p>Handles potholes, road damage, and drainage infrastructure.</p>
+        </div>
+        <div class="dept-card">
+            <div class="dept-icon" style="background:rgba(34,197,94,0.15);color:#4ade80;">&#9851;</div>
+            <h3>Sanitation Dept</h3>
+            <p>Door-to-door garbage collection, solid waste management.</p>
+        </div>
+        <div class="dept-card">
+            <div class="dept-icon" style="background:rgba(6,182,212,0.15);color:#22d3ee;">&#128167;</div>
+            <h3>Water Supply Dept</h3>
+            <p>Water leakage, supply interruptions, pipe bursts.</p>
+        </div>
+        <div class="dept-card">
+            <div class="dept-icon" style="background:rgba(251,191,36,0.15);color:#fbbf24;">&#128161;</div>
+            <h3>Electrical Dept</h3>
+            <p>Streetlight outages, electrical hazards in public areas.</p>
+        </div>
+        <div class="dept-card">
+            <div class="dept-icon" style="background:rgba(139,92,246,0.15);color:#a78bfa;">&#127963;</div>
+            <h3>Municipal Office</h3>
+            <p>General grievances and escalated complaints via IPGRS portal.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="section" style="padding-top:0;">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Simple 4-step process to get your complaint resolved.</p>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <h4>Register</h4>
+            <p>Create a free account with your name, email and phone number.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <h4>Submit</h4>
+            <p>Describe the issue, select category, and pin the location on the map.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <h4>Auto-Routed</h4>
+            <p>System routes your complaint to the correct TMC department instantly.</p>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <h4>Track</h4>
+            <p>Use your TMC Complaint ID to track status from submission to resolution.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="section" style="padding-top:0;">
+    <h2 class="section-title">TMC Contact Information</h2>
+    <p class="section-sub">Moodabidri Town Municipal Council, Dakshina Kannada District</p>
+    <div class="contact-box">
+        <div class="contact-grid">
+            <div class="contact-item">
+                <label>Office Address</label>
+                <p>Near Government Hospital, Moodabidri,<br>Dakshina Kannada District - 574227</p>
+            </div>
+            <div class="contact-item">
+                <label>Phone Numbers</label>
+                <a href="tel:08258236236">08258-236236</a><br>
+                <a href="tel:08258236146">08258-236146</a>
+            </div>
+            <div class="contact-item">
+                <label>Email</label>
+                <a href="mailto:co.moodbidri@gmail.com">co.moodbidri@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <label>Grievance Portal</label>
+                <a href="http://www.moodbidritown.mrc.gov.in" target="_blank">E-Sweekruthi IPGRS Portal</a><br>
+                <a href="http://www.moodbidritown.mrc.gov.in" target="_blank">www.moodbidritown.mrc.gov.in</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+    <h2>Have a civic issue to report?</h2>
+    <p>Register now and submit your complaint. It takes less than 2 minutes.</p>
+    <a href="/register" class="btn btn-primary btn-lg">Get Started</a>
+</div>
+
+<footer>
+    <p>Moodabidri Town Municipal Council &mdash; Civic Complaint Portal &mdash; Dakshina Kannada District - 574227</p>
+</footer>
+
+</body>
+</html>

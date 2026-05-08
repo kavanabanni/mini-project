@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint - Moodabidri TMC</title>
+    <meta name="description" content="Track the status of your complaint submitted to Moodabidri TMC.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+        nav {
+            background: rgba(15,23,42,0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: sticky; top: 0; z-index: 100;
+            padding: 0 2rem; height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-brand { font-size: 1rem; font-weight: 700; color: #f1f5f9; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .nav-icon { width: 32px; height: 32px; background: linear-gradient(135deg,#3b82f6,#8b5cf6); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; font-size: 16px; }
+        .nav-links { display: flex; gap: 1rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
+        .nav-links a:hover { color: #f1f5f9; }
+
+        .page-wrap { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+        .page-header { margin-bottom: 2rem; text-align: center; }
+        .page-header h1 { font-size: 1.75rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.4rem; }
+        .page-header p { color: #64748b; font-size: 0.9rem; }
+
+        .search-box {
+            background: rgba(30,41,59,0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 2rem; margin-bottom: 2rem;
+        }
+
+        .search-row { display: flex; gap: 0.75rem; }
+        input {
+            flex: 1;
+            background: rgba(15,23,42,0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input::placeholder { color: #475569; }
+        input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+
+        .btn-search {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg,#3b82f6,#6366f1);
+            color: white; border: none; border-radius: 10px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            font-family: 'Inter', sans-serif; white-space: nowrap; transition: all 0.2s;
+        }
+        .btn-search:hover { opacity: 0.9; }
+        .btn-search:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .alert { padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.85rem; margin-top: 1rem; display: none; }
+        .alert-error { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+
+        .result-card {
+            background: rgba(30,41,59,0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; padding: 2rem;
+            display: none;
+        }
+
+        .result-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+        .result-id { font-size: 0.75rem; color: #475569; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+        .result-title { font-size: 1.15rem; font-weight: 700; color: #f1f5f9; }
+
+        .status-badge {
+            padding: 0.35rem 0.85rem; border-radius: 999px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+        .status-submitted { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+        .status-assigned { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .status-in_progress { background: rgba(168,85,247,0.15); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+        .status-resolved { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+        .status-rejected { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+        .info-item label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; margin-bottom: 0.4rem; }
+        .info-item p { font-size: 0.875rem; color: #94a3b8; }
+
+        .dept-box {
+            background: rgba(59,130,246,0.07);
+            border: 1px solid rgba(59,130,246,0.18);
+            border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;
+        }
+        .dept-box-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3b82f6; margin-bottom: 0.7rem; }
+        .dept-box h4 { font-size: 0.95rem; font-weight: 700; color: #93c5fd; margin-bottom: 0.5rem; }
+        .dept-box p { font-size: 0.82rem; color: #64748b; margin-bottom: 0.25rem; }
+        .dept-box a { color: #60a5fa; text-decoration: none; font-size: 0.82rem; }
+        .dept-box a:hover { text-decoration: underline; }
+
+        .timeline-title { font-size: 0.82rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+        .timeline { position: relative; padding-left: 1.5rem; }
+        .timeline::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: rgba(255,255,255,0.07); }
+        .timeline-item { position: relative; margin-bottom: 1.25rem; }
+        .timeline-item::before {
+            content: '';
+            position: absolute; left: -1.5rem; top: 5px;
+            width: 10px; height: 10px;
+            border-radius: 50%; background: #3b82f6;
+            border: 2px solid #0f172a;
+        }
+        .timeline-status { font-size: 0.78rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em; }
+        .timeline-comment { font-size: 0.875rem; color: #94a3b8; margin-top: 0.2rem; }
+        .timeline-time { font-size: 0.75rem; color: #475569; margin-top: 0.2rem; }
+
+        @media (max-width: 540px) { .search-row { flex-direction: column; } .info-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-brand" href="/">
+        <div class="nav-icon">M</div>
+        Moodabidri TMC
+    </a>
+    <div class="nav-links">
+        <a href="/login">Login</a>
+        <a href="/submit">Submit Complaint</a>
+    </div>
+</nav>
+
+<div class="page-wrap">
+    <div class="page-header">
+        <h1>Track Your Complaint</h1>
+        <p>Enter your TMC Complaint ID to check the current status and department details.</p>
+    </div>
+
+    <div class="search-box">
+        <div class="search-row">
+            <input type="text" id="complaintIdInput" placeholder="Enter Complaint ID (e.g. TMC17461234561)" maxlength="40">
+            <button class="btn-search" id="searchBtn" onclick="trackComplaint()">Track</button>
+        </div>
+        <div class="alert alert-error" id="errorMsg"></div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+        <div class="result-header">
+            <div>
+                <div class="result-id" id="resId"></div>
+                <div class="result-title" id="resTitle"></div>
+            </div>
+            <div class="status-badge" id="resBadge"></div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <label>Category</label>
+                <p id="resCategory"></p>
+            </div>
+            <div class="info-item">
+                <label>Priority</label>
+                <p id="resPriority"></p>
+            </div>
+            <div class="info-item">
+                <label>Submitted On</label>
+                <p id="resDate"></p>
+            </div>
+            <div class="info-item">
+                <label>Location</label>
+                <p id="resLocation"></p>
+            </div>
+        </div>
+
+        <div class="dept-box">
+            <div class="dept-box-label">Assigned Department</div>
+            <h4 id="deptName"></h4>
+            <p id="deptAddress"></p>
+            <p id="deptPhone"></p>
+            <a id="deptEmail" href=""></a>
+        </div>
+
+        <div class="timeline-title">Activity Timeline</div>
+        <div class="timeline" id="timeline"></div>
+    </div>
+</div>
+
+<script>
+    const API = '';
+
+    const token = localStorage.getItem('token');
+
+    const categoryLabels = {
+        pothole: 'Pothole / Road Damage',
+        garbage: 'Garbage / Waste Collection',
+        water_leakage: 'Water Leakage / Supply Issue',
+        streetlight: 'Streetlight Not Working',
+        drainage: 'Drainage / Waterlogging'
+    };
+
+    const priorityLabels = {
+        low: 'Low', medium: 'Medium', high: 'High', critical: 'Critical'
+    };
+
+    const statusLabels = {
+        submitted: 'Submitted',
+        assigned: 'Assigned',
+        in_progress: 'In Progress',
+        resolved: 'Resolved',
+        rejected: 'Rejected'
+    };
+
+    const savedId = localStorage.getItem('lastComplaintId');
+    if (savedId) {
+        document.getElementById('complaintIdInput').value = savedId;
+    }
+
+    document.getElementById('complaintIdInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') trackComplaint();
+    });
+
+    async function trackComplaint() {
+        const id = document.getElementById('complaintIdInput').value.trim();
+        if (!id) { showError('Please enter a Complaint ID'); return; }
+
+        const btn = document.getElementById('searchBtn');
+        btn.disabled = true;
+        btn.textContent = 'Searching...';
+        document.getElementById('errorMsg').style.display = 'none';
+        document.getElementById('resultCard').style.display = 'none';
+
+        try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+
+            const res = await fetch(API + '/api/complaints/track/' + encodeURIComponent(id), { headers });
+            const data = await res.json();
+
+            if (data.success) {
+                renderResult(data.data);
+            } else {
+                showError(data.message || 'Complaint not found');
+            }
+        } catch (err) {
+            showError('Connection error. Please try again.');
+        }
+
+        btn.disabled = false;
+        btn.textContent = 'Track';
+    }
+
+    function renderResult(c) {
+        document.getElementById('resId').textContent = 'Complaint ID: ' + c.complaintId;
+        document.getElementById('resTitle').textContent = c.title;
+
+        const badge = document.getElementById('resBadge');
+        badge.textContent = statusLabels[c.status] || c.status;
+        badge.className = 'status-badge status-' + c.status;
+
+        document.getElementById('resCategory').textContent = categoryLabels[c.category] || c.category;
+        document.getElementById('resPriority').textContent = priorityLabels[c.priority] || c.priority;
+        document.getElementById('resDate').textContent = new Date(c.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('resLocation').textContent = c.location ? c.location.address : '-';
+
+        if (c.officeDetails) {
+            document.getElementById('deptName').textContent = c.officeDetails.name || '-';
+            document.getElementById('deptAddress').textContent = c.officeDetails.address || '';
+            document.getElementById('deptPhone').textContent = c.officeDetails.phone ? 'Phone: ' + c.officeDetails.phone : '';
+            const emailEl = document.getElementById('deptEmail');
+            if (c.officeDetails.email) {
+                emailEl.textContent = c.officeDetails.email;
+                emailEl.href = 'mailto:' + c.officeDetails.email;
+            }
+        }
+
+        const timelineEl = document.getElementById('timeline');
+        timelineEl.innerHTML = '';
+
+        if (c.timeline && c.timeline.length > 0) {
+            const sorted = [...c.timeline].reverse();
+            sorted.forEach(entry => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                const date = new Date(entry.timestamp);
+                const dateStr = date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+                item.innerHTML = '<div class="timeline-status">' + (statusLabels[entry.status] || entry.status) + '</div>' +
+                    '<div class="timeline-comment">' + (entry.comment || '') + '</div>' +
+                    '<div class="timeline-time">' + dateStr + '</div>';
+                timelineEl.appendChild(item);
+            });
+        } else {
+            timelineEl.innerHTML = '<p style="color:#475569;font-size:0.85rem;">No activity recorded yet.</p>';
+        }
+
+        document.getElementById('resultCard').style.display = 'block';
+    }
+
+    function showError(msg) {
+        const el = document.getElementById('errorMsg');
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - Moodabidri TMC</title>
+    <meta name="description" content="Submit a civic complaint to the appropriate Moodabidri TMC department.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+        nav {
+            background: rgba(15,23,42,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: sticky; top: 0; z-index: 100;
+            padding: 0 2rem; height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .nav-brand { font-size: 1rem; font-weight: 700; color: #f1f5f9; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .nav-icon { width: 32px; height: 32px; background: linear-gradient(135deg,#3b82f6,#8b5cf6); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; font-size: 16px; }
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        .nav-user { font-size: 0.85rem; color: #94a3b8; }
+        .btn-logout { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #94a3b8; padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.82rem; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+        .btn-logout:hover { border-color: #ef4444; color: #ef4444; }
+        .btn-track { color: #60a5fa; text-decoration: none; font-size: 0.85rem; }
+
+        .page-wrap { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 1.75rem; font-weight: 800; color: #f1f5f9; margin-bottom: 0.4rem; }
+        .page-header p { color: #64748b; font-size: 0.9rem; }
+
+        .card {
+            background: rgba(30,41,59,0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title { font-size: 0.95rem; font-weight: 700; color: #e2e8f0; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-size: 0.82rem; font-weight: 600; color: #94a3b8; margin-bottom: 0.4rem; }
+        input, select, textarea {
+            width: 100%;
+            background: rgba(15,23,42,0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input::placeholder, textarea::placeholder { color: #475569; }
+        input:focus, select:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+        select option { background: #1e293b; }
+        textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+        .dept-preview {
+            background: rgba(59,130,246,0.08);
+            border: 1px solid rgba(59,130,246,0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1.2rem;
+            display: none;
+        }
+        .dept-preview.visible { display: block; }
+        .dept-preview-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3b82f6; margin-bottom: 0.6rem; }
+        .dept-preview h4 { font-size: 0.95rem; font-weight: 700; color: #93c5fd; margin-bottom: 0.4rem; }
+        .dept-preview p { font-size: 0.82rem; color: #64748b; line-height: 1.6; }
+
+        .btn-submit {
+            width: 100%; padding: 0.9rem;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white; border: none; border-radius: 10px;
+            font-size: 0.95rem; font-weight: 600; cursor: pointer;
+            font-family: 'Inter', sans-serif; transition: all 0.2s;
+        }
+        .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .alert { padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.875rem; margin-bottom: 1.2rem; display: none; }
+        .alert-error { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+        .alert-success { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+
+        .success-box {
+            text-align: center;
+            padding: 3rem 2rem;
+            display: none;
+        }
+        .success-icon {
+            width: 64px; height: 64px;
+            background: rgba(34,197,94,0.15);
+            border: 2px solid rgba(34,197,94,0.3);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; margin: 0 auto 1.5rem;
+            color: #4ade80;
+        }
+        .success-box h2 { font-size: 1.3rem; font-weight: 700; color: #f1f5f9; margin-bottom: 0.5rem; }
+        .success-box p { color: #64748b; font-size: 0.9rem; margin-bottom: 1rem; }
+        .complaint-id-box {
+            background: rgba(15,23,42,0.8);
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .complaint-id-box label { color: #475569; font-size: 0.75rem; margin-bottom: 0.3rem; }
+        .complaint-id-box span { font-size: 1.2rem; font-weight: 700; color: #60a5fa; letter-spacing: 0.05em; }
+
+        .routed-to {
+            background: rgba(30,41,59,0.6);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: left;
+        }
+        .routed-to label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; margin-bottom: 0.4rem; display: block; }
+        .routed-to h4 { color: #93c5fd; font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .routed-to p { color: #64748b; font-size: 0.8rem; }
+
+        .success-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+        .btn-action {
+            padding: 0.65rem 1.4rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600;
+            text-decoration: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+        }
+        .btn-blue { background: linear-gradient(135deg,#3b82f6,#6366f1); color: white; }
+        .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: #94a3b8; }
+
+        .file-input-wrap { position: relative; }
+        .file-input-wrap input[type="file"] { padding: 0.6rem 1rem; cursor: pointer; }
+
+        .tag { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+        .tag-blue { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-brand" href="/">
+        <div class="nav-icon">M</div>
+        Moodabidri TMC
+    </a>
+    <div class="nav-right">
+        <a href="/track" class="btn-track">Track Complaint</a>
+        <span class="nav-user" id="navUser"></span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+</nav>
+
+<div class="page-wrap">
+    <div class="page-header">
+        <h1>Submit a Complaint</h1>
+        <p>Your complaint will be automatically routed to the relevant TMC department.</p>
+    </div>
+
+    <div class="alert alert-error" id="errorMsg"></div>
+
+    <div id="formSection">
+        <div class="card">
+            <div class="card-title">Complaint Details</div>
+            <form id="complaintForm" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="categorySelect">Category</label>
+                    <select id="categorySelect" name="category" required>
+                        <option value="">Select complaint category</option>
+                        <option value="pothole">Pothole / Road Damage</option>
+                        <option value="garbage">Garbage / Waste Collection</option>
+                        <option value="water_leakage">Water Leakage / Supply Issue</option>
+                        <option value="streetlight">Streetlight Not Working</option>
+                        <option value="drainage">Drainage / Waterlogging</option>
+                    </select>
+                </div>
+
+                <div class="dept-preview" id="deptPreview">
+                    <div class="dept-preview-label">Will be routed to</div>
+                    <h4 id="deptName"></h4>
+                    <p id="deptAddress"></p>
+                    <p id="deptPhone"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="titleInput">Title</label>
+                    <input type="text" id="titleInput" name="title" placeholder="Short description of the issue" required maxlength="120">
+                </div>
+
+                <div class="form-group">
+                    <label for="descInput">Description</label>
+                    <textarea id="descInput" name="description" placeholder="Describe the issue in detail. Include any relevant information that may help the department respond faster." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="addressInput">Location / Address</label>
+                    <input type="text" id="addressInput" name="locationAddress" placeholder="Street name, Ward, area in Moodabidri" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="imagesInput">Photos (Optional, max 5)</label>
+                    <input type="file" id="imagesInput" name="images" multiple accept="image/jpeg,image/jpg,image/png">
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">Submit Complaint</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card success-box" id="successSection">
+        <div class="success-icon">&#10003;</div>
+        <h2>Complaint Submitted Successfully</h2>
+        <p>Your complaint has been received and routed to the appropriate department.</p>
+
+        <div class="complaint-id-box">
+            <label>Your TMC Complaint ID</label><br>
+            <span id="complaintIdDisplay"></span>
+        </div>
+
+        <div class="routed-to" id="routedToBox">
+            <label>Routed To</label>
+            <h4 id="routedDeptName"></h4>
+            <p id="routedDeptAddress"></p>
+            <p id="routedDeptPhone"></p>
+        </div>
+
+        <p style="font-size:0.82rem; color:#475569; margin-top:0.5rem;">Save your Complaint ID to track the status of your complaint.</p>
+
+        <div class="success-actions">
+            <a href="/track" class="btn-action btn-blue">Track This Complaint</a>
+            <button class="btn-action btn-ghost" onclick="resetForm()">Submit Another</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API = '';
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+    if (!token) { window.location.href = '/login'; }
+
+    document.getElementById('navUser').textContent = user.name || '';
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login';
+    });
+
+    const departments = {
+        pothole:       { name: 'Engineering Department - Moodabidri TMC', address: 'Near Government Hospital, Moodabidri - 574227', phone: '08258-236236' },
+        drainage:      { name: 'Engineering Department - Moodabidri TMC', address: 'Near Government Hospital, Moodabidri - 574227', phone: '08258-236236' },
+        garbage:       { name: 'Sanitation Department - Moodabidri TMC', address: 'Near Government Hospital, Moodabidri - 574227', phone: '08258-236146' },
+        water_leakage: { name: 'Water Supply Department - Moodabidri TMC', address: 'Near Government Hospital, Moodabidri - 574227', phone: '08258-236236' },
+        streetlight:   { name: 'Electrical Department - Moodabidri TMC', address: 'Near Government Hospital, Moodabidri - 574227', phone: '08258-236236' }
+    };
+
+    document.getElementById('categorySelect').addEventListener('change', (e) => {
+        const val = e.target.value;
+        const preview = document.getElementById('deptPreview');
+        if (val && departments[val]) {
+            const d = departments[val];
+            document.getElementById('deptName').textContent = d.name;
+            document.getElementById('deptAddress').textContent = d.address;
+            document.getElementById('deptPhone').textContent = 'Phone: ' + d.phone;
+            preview.classList.add('visible');
+        } else {
+            preview.classList.remove('visible');
+        }
+    });
+
+    document.getElementById('complaintForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+
+        document.getElementById('errorMsg').style.display = 'none';
+
+        const formData = new FormData();
+        formData.append('category', document.getElementById('categorySelect').value);
+        formData.append('title', document.getElementById('titleInput').value.trim());
+        formData.append('description', document.getElementById('descInput').value.trim());
+
+        const address = document.getElementById('addressInput').value.trim();
+        const location = {
+            address: address,
+            coordinates: { lat: 13.0658, lng: 74.9932 }
+        };
+        formData.append('location', JSON.stringify(location));
+
+        const files = document.getElementById('imagesInput').files;
+        for (let file of files) { formData.append('images', file); }
+
+        try {
+            const res = await fetch(API + '/api/complaints', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token },
+                body: formData
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                const c = data.data;
+                document.getElementById('complaintIdDisplay').textContent = c.complaintId;
+
+                if (data.routedTo && data.routedTo.details) {
+                    const d = data.routedTo.details;
+                    document.getElementById('routedDeptName').textContent = d.name;
+                    document.getElementById('routedDeptAddress').textContent = d.address;
+                    document.getElementById('routedDeptPhone').textContent = 'Phone: ' + d.phone;
+                }
+
+                document.getElementById('formSection').style.display = 'none';
+                const ss = document.getElementById('successSection');
+                ss.style.display = 'block';
+                ss.style.textAlign = 'center';
+
+                localStorage.setItem('lastComplaintId', c.complaintId);
+            } else {
+                showError(data.message || 'Failed to submit complaint');
+                btn.disabled = false;
+                btn.textContent = 'Submit Complaint';
+            }
+        } catch (err) {
+            showError('Connection error. Please try again.');
+            btn.disabled = false;
+            btn.textContent = 'Submit Complaint';
+        }
+    });
+
+    function showError(msg) {
+        const el = document.getElementById('errorMsg');
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+
+    function resetForm() {
+        document.getElementById('complaintForm').reset();
+        document.getElementById('deptPreview').classList.remove('visible');
+        document.getElementById('formSection').style.display = 'block';
+        document.getElementById('successSection').style.display = 'none';
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = false;
+        btn.textContent = 'Submit Complaint';
+    }
+</script>
+</body>
+</html>

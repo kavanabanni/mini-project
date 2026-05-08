@@ -1,0 +1,247 @@
+/* EXTRA LARGE Font Sizes for All Elements */
+
+/* Base font size - MUCH LARGER */
+body {
+    font-size: 22px !important;
+}
+
+/* Headings - EXTRA LARGE */
+h1 { font-size: 4rem !important; }
+h2 { font-size: 3.5rem !important; }
+h3 { font-size: 3rem !important; }
+h4 { font-size: 2.5rem !important; }
+h5 { font-size: 2rem !important; }
+h6 { font-size: 1.75rem !important; }
+
+/* Paragraphs and text - LARGER */
+p, span, div {
+    font-size: 1.5rem !important;
+}
+
+small {
+    font-size: 1.3rem !important;
+}
+
+/* Form elements - EXTRA LARGE */
+.form-label {
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+}
+
+.form-control, .form-select, input, textarea, select {
+    font-size: 1.5rem !important;
+    padding: 16px 20px !important;
+    min-height: 60px !important;
+}
+
+textarea {
+    min-height: 120px !important;
+}
+
+/* Buttons - EXTRA LARGE */
+.btn {
+    font-size: 1.6rem !important;
+    padding: 16px 32px !important;
+    font-weight: 700 !important;
+    min-height: 60px !important;
+}
+
+.btn-sm {
+    font-size: 1.4rem !important;
+    padding: 12px 24px !important;
+    min-height: 50px !important;
+}
+
+.btn-lg {
+    font-size: 1.8rem !important;
+    padding: 20px 40px !important;
+    min-height: 70px !important;
+}
+
+/* Navbar - LARGER */
+.navbar-brand {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+}
+
+.navbar .btn {
+    font-size: 1.4rem !important;
+}
+
+.navbar span {
+    font-size: 1.4rem !important;
+}
+
+/* Cards - LARGER */
+.card-title {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+}
+
+.card-body {
+    font-size: 1.5rem !important;
+}
+
+.card-header h5, .card-header h6 {
+    font-size: 1.8rem !important;
+}
+
+/* Tables - LARGER */
+table {
+    font-size: 1.4rem !important;
+}
+
+th {
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    padding: 16px !important;
+}
+
+td {
+    font-size: 1.4rem !important;
+    padding: 16px !important;
+}
+
+/* Alerts - LARGER */
+.alert {
+    font-size: 1.5rem !important;
+    padding: 20px !important;
+}
+
+/* Badges - LARGER */
+.badge {
+    font-size: 1.3rem !important;
+    padding: 10px 16px !important;
+}
+
+/* Links - LARGER */
+a {
+    font-size: 1.5rem !important;
+}
+
+/* Modal - LARGER */
+.modal-title {
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+}
+
+.modal-body {
+    font-size: 1.5rem !important;
+}
+
+/* Chatbot - LARGER */
+#chatMessages {
+    font-size: 1.4rem !important;
+}
+
+#chatMessages div {
+    font-size: 1.4rem !important;
+    padding: 14px 18px !important;
+}
+
+#chatInput {
+    font-size: 1.4rem !important;
+    padding: 14px 18px !important;
+    min-height: 55px !important;
+}
+
+.chatbot-button {
+    width: 80px !important;
+    height: 80px !important;
+    font-size: 32px !important;
+}
+
+/* Voice Recorder - LARGER */
+#recordStatus {
+    font-size: 1.5rem !important;
+}
+
+#recordBtn {
+    font-size: 1.6rem !important;
+    padding: 16px 32px !important;
+    min-height: 60px !important;
+}
+
+.voice-recorder h6 {
+    font-size: 1.8rem !important;
+}
+
+/* List items - LARGER */
+li {
+    font-size: 1.5rem !important;
+    padding: 8px 0 !important;
+}
+
+/* Test accounts section - LARGER */
+.test-accounts {
+    font-size: 1.4rem !important;
+}
+
+.test-accounts h6 {
+    font-size: 1.6rem !important;
+}
+
+.test-accounts small {
+    font-size: 1.3rem !important;
+}
+
+/* Icons - MUCH LARGER */
+.bi {
+    font-size: 1.6em !important;
+}
+
+/* Navbar icons */
+.navbar .bi {
+    font-size: 1.5em !important;
+}
+
+/* Button icons */
+.btn .bi {
+    font-size: 1.5em !important;
+}
+
+/* Input group text - LARGER */
+.input-group-text {
+    font-size: 1.5rem !important;
+    padding: 16px 20px !important;
+}
+
+/* Dropdown items - LARGER */
+.dropdown-item {
+    font-size: 1.4rem !important;
+    padding: 12px 20px !important;
+}
+
+/* Placeholder text - LARGER */
+::placeholder {
+    font-size: 1.4rem !important;
+}
+
+/* Login/Register specific */
+.login-container, .register-container {
+    max-width: 600px !important;
+}
+
+.login-header i, .register-header i {
+    font-size: 80px !important;
+}
+
+/* Statistics cards - LARGER */
+.card h2 {
+    font-size: 3.5rem !important;
+    font-weight: 700 !important;
+}
+
+.card h5 {
+    font-size: 1.8rem !important;
+}
+
+/* Divider text - LARGER */
+.divider {
+    font-size: 1.4rem !important;
+}
+
+/* Audio controls - LARGER */
+audio {
+    height: 50px !important;
+}

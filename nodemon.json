@@ -1,0 +1,18 @@
+{
+  "ignore": [
+    "public/*",
+    "react-civic-portal/*",
+    "*.md",
+    "node_modules/*"
+  ],
+  "watch": [
+    "server.js",
+    "controllers/*",
+    "models/*",
+    "routes/*",
+    "utils/*",
+    "config/*",
+    "middleware/*"
+  ],
+  "ext": "js,json"
+}
